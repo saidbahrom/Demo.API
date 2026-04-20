@@ -13,7 +13,11 @@ public class ProductService
         _repo = repo;
     }
 
-    public async Task<Product> Add(Product product) => await _repo.Add(product);
+    public async Task<Product> Add(Product product) {
+        var result = await _repo.Add(product);
+        await _repo.SaveChangesAsync();
+        return result;
+    }
     public void Update(Product product) => _repo.Update(product);
     public async Task Delete(int id) => await _repo.Delete(id);
     public async Task<Product> GetById(int id) => await _repo.GetById(id);

@@ -20,8 +20,8 @@ public class ProductRepository: IProductRepository
 
     public async Task<Product> Add(Product product)
     {
-        await _dbSet.AddAsync(product);
-        return product;
+        var result = await _dbSet.AddAsync(product);
+        return result.Entity;
     }
 
     public void Update(Product product)
@@ -37,4 +37,7 @@ public class ProductRepository: IProductRepository
             _dbSet.Remove(product);
         }
     }
+
+    public int SaveChanges() => _context.SaveChanges();
+    public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
 }

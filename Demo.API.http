@@ -1,6 +1,61 @@
-@Demo.API_HostAddress = http://localhost:5203
+@Demo_API_HostAddress = http://localhost:5203
+@Demo_jwt = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWxpY2UiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwidXNlcklkIjoiMSIsImV4cCI6MTc3NjcwNjA1Nn0.7c_sWRF6uoMs5qstWlBE8s_2FJzJ5gV6Cqg6F0xK_FU
 
-GET {{Demo.API_HostAddress}}/weatherforecast/
+GET {{Demo_API_HostAddress}}/weatherforecast/
 Accept: application/json
+
+###
+
+POST {{Demo_API_HostAddress}}/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "username": "alice",
+    "password": "secret123"
+}
+
+###
+
+POST {{Demo_API_HostAddress}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "alice",
+  "password": "secret123"
+}
+
+###
+
+POST {{Demo_API_HostAddress}}/auth/refresh
+Content-Type: application/json
+Accept: application/json
+
+{
+  "refreshToken": "PASTE_REFRESH_TOKEN_HERE"
+}
+
+###
+
+POST {{Demo_API_HostAddress}}/auth/logout
+Content-Type: application/json
+Accept: application/json
+
+{
+  "refreshToken": "PASTE_REFRESH_TOKEN_HERE"
+}
+
+###
+
+POST {{Demo_API_HostAddress}}/product
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{Demo_jwt}}
+
+{
+  "name": "Apple",
+  "price": 2.99
+}
 
 ###

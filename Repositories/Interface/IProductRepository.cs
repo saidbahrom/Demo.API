@@ -9,4 +9,6 @@ public interface IProductRepository
         Task<Product> Add(Product product);
         void Update(Product product);
         Task Delete(int id);
+        int SaveChanges();
+        Task<int> SaveChangesAsync();
 }
