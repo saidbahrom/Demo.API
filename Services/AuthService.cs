@@ -50,7 +50,7 @@ public class AuthService
         var refreshToken = new RefreshToken
         {
             Token = GenerateRefreshToken(),
-            ExpiresAt = DateTime.UtcNow.AddDays(7),
+            ExpiresAt = DateTime.UtcNow.AddDays(1),
             UserId = user.Id
         };
 
@@ -74,7 +74,7 @@ public class AuthService
         var newRefreshToken = new RefreshToken
         {
             Token = GenerateRefreshToken(),
-            ExpiresAt = DateTime.UtcNow.AddDays(7),
+            ExpiresAt = DateTime.UtcNow.AddDays(1),
             UserId = existing.UserId
         };
 

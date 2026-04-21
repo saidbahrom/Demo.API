@@ -17,12 +17,35 @@ Accept: application/json
 
 ###
 
+POST {{Demo_API_HostAddress}}/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "username": "adam",
+    "password": "secret123",
+    "rome" : "Admin"
+}
+
+###
+
 POST {{Demo_API_HostAddress}}/auth/login
 Content-Type: application/json
 Accept: application/json
 
 {
   "username": "alice",
+  "password": "secret123"
+}
+
+###
+
+POST {{Demo_API_HostAddress}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "adam",
   "password": "secret123"
 }
 

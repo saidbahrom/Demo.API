@@ -35,6 +35,8 @@ public class ProductController : ControllerBase
         return Ok(product);
     }
 
+    [Authorize(Roles = "Admin")]
+    // [Authorize(Roles = "Admin,Manager")]
     [HttpPost]
     public async Task<IActionResult> Add(Product product)
     {
@@ -42,6 +44,7 @@ public class ProductController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = addedProduct.Id }, addedProduct);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, Product product)
     {
@@ -54,6 +57,7 @@ public class ProductController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
